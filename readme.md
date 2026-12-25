@@ -2,18 +2,20 @@
   <img src="client/src/assets/ferry-logo.png" alt="FerryFlow Logo" width="120" />
 
 # FerryFlow
-### Scalable Real-Time Ferry Operations & Passenger Management System
 
-<p align="center">
-  <strong>An optimized maritime transportation ecosystem engineered for real-time fleet operations, secure seat bookings, and role-based passenger management.</strong>
-</p>
+**Book a ferry seat online, and run the whole ferry service from one dashboard.**
+
+[**Open the live app**](https://ferryflow.netlify.app/) &nbsp;·&nbsp; [**Watch the demo**](https://youtu.be/MVJt-MybjTQ) &nbsp;·&nbsp; [Project report](docs/FerryFlow.pdf) &nbsp;·&nbsp; [Run it locally](#-installation-setup)
+
+<img src="client/src/assets/landing.png" width="900" alt="FerryFlow landing page" />
 
 </div>
+
+Passengers search sailings, pick a seat on the cabin map, pay, and get a ticket. Staff and admins manage ferries, routes and schedules, and every change reaches passengers' screens live.
 
 ---
 
 ## 📑 Table of Contents
-- [Project Links](#-project-links)
 - [Features](#-features)
 - [Authentication & Security](#-authentication--security)
 - [Demo Credentials](#-demo-credentials)
@@ -31,15 +33,6 @@
 - [Acknowledgments](#-acknowledgments)
 - [Author](#-author)
 - [License](#-license)
-
----
-
-## 🔗 Project Links
-
-- **Live Website**: [https://ferryflow.netlify.app/](https://ferryflow.netlify.app/)
-- **GitHub Repository**: [https://github.com/nitin-code6/ferryflow](https://github.com/nitin-code6/ferryflow)
-- **Detailed Project Report**: [https://github.com/nitin-code6/ferryflow/tree/main/docs](https://github.com/nitin-code6/ferryflow/tree/main/docs)
-- **Project Demo Video**: [https://youtu.be/MVJt-MybjTQ](https://youtu.be/MVJt-MybjTQ)
 
 ---
 
@@ -80,11 +73,6 @@
 ---
 
 ## 📸 Screenshots
-
-### Landing Page
-<p align="center">
-  <img src="client/src/assets/landing.png" width="900" alt="Landing Page"/>
-</p>
 
 ### Authentication
 <p align="center">
@@ -161,7 +149,7 @@ FerryFlow/
 │   ├── vite.config.js             # Vite Build Settings
 │   ├── eslint.config.mjs          # ESLint rules and settings
 │   └── package.json               # Frontend Dependencies (React, Vite, Tailwind CSS, DaisyUI)
-└── README.md                      # Detailed Project Documentation
+└── readme.md                      # Project documentation
 ```
 
 ---
@@ -285,9 +273,9 @@ VITE_GOOGLE_CLIENT_ID=your_google_id.apps.googleusercontent.com
 
 ## 🧠 Key Design Decisions
 
-- **Race Condition Prevention:** The booking engine uses atomic MongoDB queries combined with real-time Socket.IO broadcasts to guarantee that two users cannot successfully reserve the exact same seat simultaneously.
+- **A seat is confirmed only once:** When a payment is verified, the seat is claimed with a single atomic MongoDB update inside a transaction. If someone else already has it, the booking is not confirmed. Socket.IO then updates every open seat map.
 - **Optimized Rate Limiting:** Chosen Redis over a MongoDB-backed rate limiter to completely avoid disk I/O bottlenecks during sudden spikes of authentication attempts.
-- **Fail-Safe Webhook Reconciliation:** If a user closes the browser during a Razorpay transaction, the server-side verification endpoint ensures the booking is either permanently secured or cleanly rolled back without data corruption.
+- **Payments are checked on the server:** The Razorpay signature is verified by the API before a booking is confirmed, so a changed browser request cannot mark a ticket as paid.
 
 ---
 
@@ -315,4 +303,4 @@ VITE_GOOGLE_CLIENT_ID=your_google_id.apps.googleusercontent.com
 
 ## 📄 License
 
-This project is licensed under the **ISC License**.
+This project is licensed under the [ISC License](LICENSE).
