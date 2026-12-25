@@ -154,7 +154,10 @@ bookingSchema.index(
     { schedule: 1, seatNumbers: 1 },
     { 
         unique: true,
-        partialFilterExpression: { bookingStatus: { $ne: "cancelled" } }
+        // $ne is not allowed in a partial index, so list the statuses that hold a seat
+        partialFilterExpression: {
+            bookingStatus: { $in: ["pending_payment", "confirmed", "completed"] }
+        }
     }
 );
 
